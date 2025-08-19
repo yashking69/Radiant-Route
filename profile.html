@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Radiant Route</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>RADIANT ROUTE</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#home">Home</a></li>
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="index.html#plans">Plans</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <div class="auth-buttons">
+                <!-- Will be dynamically replaced by auth.js -->
+                <button class="login-btn">Login</button>
+                <button class="signup-btn">Sign Up</button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-container">
+        <div class="profile-sidebar">
+            <div class="profile-info">
+                <div class="profile-avatar">
+                    <span id="avatar-initial">A</span>
+                </div>
+                <h2 id="profile-name">User Name</h2>
+                <p id="profile-email">user@example.com</p>
+                <p id="profile-plan" class="plan-badge">Basic Plan</p>
+            </div>
+            <ul class="profile-menu">
+                <li class="active" data-tab="account"><i class="fas fa-user"></i> Account Settings</li>
+                <li data-tab="skin-history"><i class="fas fa-history"></i> Skin History</li>
+                <li data-tab="subscription"><i class="fas fa-credit-card"></i> Subscription</li>
+                <li data-tab="recommendations"><i class="fas fa-star"></i> My Recommendations</li>
+                <li data-tab="earnings"><i class="fas fa-money-bill-wave"></i> Earnings</li>
+                <li class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+            </ul>
+        </div>
+
+        <div class="profile-content">
+            <!-- Account Settings Tab -->
+            <div class="profile-tab active" id="account">
+                <h2>Account Settings</h2>
+                <form class="profile-form">
+                    <div class="form-group">
+                        <label for="update-name">Full Name</label>
+                        <input type="text" id="update-name" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="update-email">Email</label>
+                        <input type="email" id="update-email" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="update-password">New Password</label>
+                        <input type="password" id="update-password" placeholder="Leave blank to keep current password">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-update-password">Confirm New Password</label>
+                        <input type="password" id="confirm-update-password" placeholder="Leave blank to keep current password">
+                    </div>
+                    <button type="submit" class="primary-btn">Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Skin History Tab -->
+            <div class="profile-tab" id="skin-history">
+                <h2>Skin History</h2>
+                <div class="history-container">
+                    <div class="history-filters">
+                        <select id="history-filter">
+                            <option value="all">All Records</option>
+                            <option value="quiz">Skin Quiz Results</option>
+                            <option value="scan">Face Scan Results</option>
+                        </select>
+                    </div>
+                    <div class="history-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-date">June 15, 2023</div>
+                            <div class="timeline-content">
+                                <h3>Skin Quiz Result</h3>
+                                <div class="skin-result">
+                                    <p><strong>Skin Type:</strong> Combination</p>
+                                    <p><strong>Concerns:</strong> Acne, Dullness</p>
+                                    <p><strong>Recommended Ingredients:</strong> Salicylic Acid, Niacinamide, Vitamin C</p>
+                                </div>
+                                <button class="secondary-btn">View Full Report</button>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-date">June 20, 2023</div>
+                            <div class="timeline-content">
+                                <h3>Face Scan Result</h3>
+                                <div class="skin-result">
+                                    <div class="scan-thumbnail">
+                                        <img src="images/face-scan-placeholder.svg" alt="Face Scan">
+                                    </div>
+                                    <p><strong>Detected Issues:</strong> Mild acne, Uneven texture</p>
+                                    <p><strong>Hydration Level:</strong> 65%</p>
+                                </div>
+                                <button class="secondary-btn">View Full Report</button>
+                            </div>
+                        </div>
+                        <div class="timeline-item premium-locked">
+                            <div class="timeline-date">July 5, 2023</div>
+                            <div class="timeline-content">
+                                <h3>Skin Progress Report</h3>
+                                <div class="premium-overlay">
+                                    <i class="fas fa-lock"></i>
+                                    <p>Upgrade to Premium to access detailed progress reports</p>
+                                    <button class="primary-btn">Upgrade Now</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription Tab -->
+            <div class="profile-tab" id="subscription">
+                <h2>Subscription</h2>
+                <div class="current-plan">
+                    <h3>Current Plan: <span id="current-plan-name">Basic</span></h3>
+                    <div class="plan-details" id="basic-plan-details">
+                        <p>You are currently on the <strong>Basic Plan</strong>.</p>
+                        <ul class="plan-features-list">
+                            <li><i class="fas fa-check"></i> Basic Skin Quiz</li>
+                            <li><i class="fas fa-check"></i> Limited Product Recommendations</li>
+                            <li><i class="fas fa-check"></i> Basic Skincare Routine</li>
+                            <li><i class="fas fa-times"></i> Face Scanner</li>
+                            <li><i class="fas fa-times"></i> Advanced AI Chatbot</li>
+                        </ul>
+                        <button class="primary-btn" id="upgrade-btn">Upgrade to Premium</button>
+                    </div>
+                    <div class="plan-details" id="premium-plan-details" style="display: none;">
+                        <p>You are currently on the <strong>Premium Plan</strong>.</p>
+                        <ul class="plan-features-list">
+                            <li><i class="fas fa-check"></i> Advanced Skin Quiz</li>
+                            <li><i class="fas fa-check"></i> Unlimited Product Recommendations</li>
+                            <li><i class="fas fa-check"></i> Personalized Skincare Routine</li>
+                            <li><i class="fas fa-check"></i> Face Scanner with Detailed Analysis</li>
+                            <li><i class="fas fa-check"></i> Unlimited AI Chatbot Access</li>
+                        </ul>
+                        <div class="subscription-info">
+                            <p><strong>Next billing date:</strong> <span id="next-billing-date">July 15, 2023</span></p>
+                            <p><strong>Amount:</strong> ₹129</p>
+                        </div>
+                        <button class="secondary-btn" id="cancel-btn">Cancel Subscription</button>
+                    </div>
+                </div>
+                <div class="payment-methods">
+                    <h3>Payment Methods</h3>
+                    <div class="payment-method-card">
+                        <div class="card-info">
+                            <i class="fab fa-cc-visa"></i>
+                            <span>•••• •••• •••• 1234</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="text-btn">Edit</button>
+                            <button class="text-btn">Remove</button>
+                        </div>
+                    </div>
+                    <button class="secondary-btn">Add Payment Method</button>
+                </div>
+            </div>
+
+            <!-- Recommendations Tab -->
+            <div class="profile-tab" id="recommendations">
+                <h2>My Recommendations</h2>
+                <div class="recommendations-container">
+                    <div class="recommendation-category">
+                        <h3>Cleansers</h3>
+                        <div class="product-cards">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="images/product-placeholder.svg" alt="Cleanser">
+                                </div>
+                                <h4>Gentle Foaming Cleanser</h4>
+                                <p class="product-brand">Brand Name</p>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.5</span>
+                                </div>
+                                <p class="product-price">₹599</p>
+                                <div class="product-actions">
+                                    <button class="secondary-btn">Buy Now</button>
+                                    <button class="text-btn"><i class="fas fa-share-alt"></i></button>
+                                </div>
+                            </div>
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="images/product-placeholder.svg" alt="Cleanser">
+                                </div>
+                                <h4>Oil Control Face Wash</h4>
+                                <p class="product-brand">Brand Name</p>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <span>4.0</span>
+                                </div>
+                                <p class="product-price">₹499</p>
+                                <div class="product-actions">
+                                    <button class="secondary-btn">Buy Now</button>
+                                    <button class="text-btn"><i class="fas fa-share-alt"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recommendation-category">
+                        <h3>Moisturizers</h3>
+                        <div class="product-cards">
+                            <div class="product-card">
+                                <div class="product-image">
+                                    <img src="images/product-placeholder.svg" alt="Moisturizer">
+                                </div>
+                                <h4>Hydrating Gel Cream</h4>
+                                <p class="product-brand">Brand Name</p>
+                                <div class="product-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0</span>
+                                </div>
+                                <p class="product-price">₹799</p>
+                                <div class="product-actions">
+                                    <button class="secondary-btn">Buy Now</button>
+                                    <button class="text-btn"><i class="fas fa-share-alt"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Earnings Tab -->
+            <div class="profile-tab" id="earnings">
+                <h2>Earnings Dashboard</h2>
+                <div class="earnings-summary">
+                    <div class="earnings-card">
+                        <h3>Total Earnings</h3>
+                        <p class="earnings-amount">₹1,250</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>Pending Payout</h3>
+                        <p class="earnings-amount">₹450</p>
+                    </div>
+                    <div class="earnings-card">
+                        <h3>Successful Referrals</h3>
+                        <p class="earnings-amount">5</p>
+                    </div>
+                </div>
+                <div class="earnings-details">
+                    <h3>Referral Link</h3>
+                    <div class="referral-link-container">
+                        <input type="text" id="referral-link" value="https://radiantroute.com/ref/user123" readonly>
+                        <button class="secondary-btn" id="copy-link-btn">Copy</button>
+                    </div>
+                    <div class="share-buttons">
+                        <button class="share-btn facebook"><i class="fab fa-facebook-f"></i> Share</button>
+                        <button class="share-btn twitter"><i class="fab fa-twitter"></i> Tweet</button>
+                        <button class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                    </div>
+                    <h3>Earnings History</h3>
+                    <table class="earnings-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Product</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>June 12, 2023</td>
+                                <td>Referral</td>
+                                <td>Premium Subscription</td>
+                                <td>₹250</td>
+                                <td><span class="status-paid">Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>June 18, 2023</td>
+                                <td>Product Sale</td>
+                                <td>Hydrating Gel Cream</td>
+                                <td>₹120</td>
+                                <td><span class="status-paid">Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>June 25, 2023</td>
+                                <td>Referral</td>
+                                <td>Premium Subscription</td>
+                                <td>₹250</td>
+                                <td><span class="status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>July 2, 2023</td>
+                                <td>Product Sale</td>
+                                <td>Oil Control Face Wash</td>
+                                <td>₹80</td>
+                                <td><span class="status-pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>July 5, 2023</td>
+                                <td>Product Sale</td>
+                                <td>Gentle Foaming Cleanser</td>
+                                <td>₹120</td>
+                                <td><span class="status-pending">Pending</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">
+                <h2>RADIANT ROUTE</h2>
+                <p>AI-Powered Skincare Guidance</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Features</h3>
+                    <ul>
+                        <li><a href="#">Skin Quiz</a></li>
+                        <li><a href="#">Face Scanner</a></li>
+                        <li><a href="#">AI Chatbot</a></li>
+                        <li><a href="#">Product Recommendations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-social">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Radiant Route. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
